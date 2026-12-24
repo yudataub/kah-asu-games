@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<!-- kt-generated: catalog-kit/kah_asu_games/build.py | d348bfb933c29a08 | הדף נבנה מסקריפט. לא עורכים כאן: עורכים במחולל ומריצים אותו -->
+<html lang="he" dir="rtl">
+<head><link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png"><link rel="apple-touch-icon" href="https://www.kol-toda.co.il/icons/site-180.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הַנָּשִׂיא שֶׁמָּזַג לַחֲכָמִים 🍷</title>
+<meta name="description" content="משחק לימודי לכיתה ג׳ מסיפורי התנאים: הנשיא שמזג לחכמים 🍷 · ארבעה שיעורים ושתים־עשרה שאלות · נקודות ולוח מצטיינים של כל המדור">
+<style>
+:root{
+  --c1:#4b0082; --c2:#6a0dad; --c3:#8e44ad;
+  --accent:#ffd700; --accent2:#ffb700;
+  --box:#fdf6ff; --boxBorder:#d9b3ff;
+  --hl:#fff8d6; --hlBorder:#f0c419;
+  --insp:#e8f1ff; --inspBorder:#5b8def;
+  --ok:#28a745; --okBg:#d4edda;
+  --bad:#dc3545; --badBg:#f8d7da;
+  --txt:#2d1b3d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Arial Hebrew",Arial,sans-serif;
+  background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 50%,var(--c3) 100%);
+  background-attachment:fixed;
+  min-height:100vh; padding:15px; color:var(--txt);
+  font-size:1.2em; line-height:2; direction:rtl; text-align:right;
+}
+#gameContainer{
+  max-width:820px; margin:0 auto; background:#fff;
+  border-radius:22px; padding:28px 26px;
+  box-shadow:0 14px 45px rgba(0,0,0,.32);
+}
+h1{
+  font-size:2.1em; text-align:center; line-height:1.5;
+  background:linear-gradient(135deg,var(--c1),var(--c3));
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; margin-bottom:6px;
+}
+h2{font-size:1.55em;color:var(--c1);line-height:1.6;margin-bottom:12px}
+.subtitle{text-align:center;color:#7a5c93;font-size:.95em;margin-bottom:18px;line-height:1.7}
+.progress-wrap{background:#eee;border-radius:50px;height:16px;overflow:hidden;margin:16px 0 22px}
+.progress-bar{
+  height:100%;width:0%;border-radius:50px;transition:width .5s ease;
+  background:linear-gradient(90deg,var(--accent2),var(--accent));
+}
+.card{
+  background:var(--box); border:2px solid var(--boxBorder);
+  border-radius:15px; padding:20px; margin:16px 0;
+  box-shadow:0 4px 14px rgba(0,0,0,.07);
+}
+.highlight{background:var(--hl);border-right:6px solid var(--hlBorder);border-radius:12px;padding:14px 18px;margin:16px 0;font-weight:700}
+.inspiration{background:var(--insp);border-right:6px solid var(--inspBorder);border-radius:12px;padding:14px 18px;margin:16px 0;font-style:italic}
+.btn{
+  display:inline-block; border:none; cursor:pointer; color:#fff;
+  background:linear-gradient(135deg,var(--c2),var(--c3));
+  border-radius:50px; padding:14px 38px; font-size:1.15em; font-weight:700;
+  font-family:inherit; transition:transform .2s,box-shadow .2s;
+  box-shadow:0 5px 16px rgba(0,0,0,.22);
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 22px rgba(0,0,0,.3)}
+.btn.gold{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#4a3200}
+.center{text-align:center}
+.name-input-box input{
+  width:70%; padding:13px; font-size:1.2em; font-family:inherit;
+  border:2px solid var(--boxBorder); border-radius:12px;
+  text-align:center; direction:rtl; margin-bottom:16px;
+}
+.answer-btn{
+  display:block; width:100%; text-align:right; margin:11px 0;
+  padding:15px 20px; font-size:1.05em; font-family:inherit; line-height:1.8;
+  background:#fff; border:2px solid var(--boxBorder); border-radius:14px;
+  cursor:pointer; transition:all .2s; color:var(--txt);
+}
+.answer-btn:hover:not(:disabled){background:var(--box);transform:translateX(-5px);border-color:var(--c3)}
+.answer-btn:disabled{cursor:default;opacity:.95}
+.answer-btn.correct{background:var(--okBg);border-color:var(--ok);font-weight:700}
+.answer-btn.wrong{background:var(--badBg);border-color:var(--bad)}
+.feedback{border-radius:14px;padding:18px;margin-top:18px;animation:pop .4s ease}
+.feedback.ok{background:var(--okBg);border:2px solid var(--ok)}
+.feedback.bad{background:var(--badBg);border:2px solid var(--bad)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.q-num{color:#8a6aa8;font-size:.9em;margin-bottom:6px}
+.certificate{
+  border:5px double var(--accent2); border-radius:20px; padding:26px;
+  background:linear-gradient(160deg,#fffdf3,#fff8e1); text-align:center;
+}
+.cert-name{font-size:1.9em;font-weight:800;color:var(--c1);margin:12px 0}
+.cert-score{font-size:1.5em;color:var(--ok);font-weight:800;margin:10px 0}
+.link-box{background:var(--box);border:2px dashed var(--c3);border-radius:14px;padding:16px;margin:18px 0;text-align:center}
+.link-box a{color:var(--c1);font-weight:800}
+.contact{text-align:center;color:#6b5580;font-size:.92em;margin-top:18px;line-height:1.9}
+.think-q{background:#fff;border-right:5px solid var(--c3);border-radius:10px;padding:10px 14px;margin:9px 0}
+.hidden{display:none}
+@media (max-width:600px){
+  body{font-size:1.3em;padding:8px}
+  #gameContainer{padding:18px 14px;border-radius:16px}
+  h1{font-size:1.8em}
+  h2{font-size:1.3em}
+  .name-input-box input{width:92%;font-size:1.1em}
+  .btn{padding:12px 30px;font-size:1.1em;width:100%}
+  .answer-btn{font-size:1em;padding:13px 15px}
+}
+@media (max-width:900px){body{padding-top:44px}} /* room for the kt-game.js top bar */
+</style>
+<script src="../parasha-games/kt-game.js"></script>
+<meta property="og:title" content="הַנָּשִׂיא שֶׁמָּזַג לַחֲכָמִים 🍷">
+<meta property="og:description" content="משחק לימודי לכיתה ג׳ מסיפורי התנאים: הנשיא שמזג לחכמים 🍷 · ארבעה שיעורים ושתים־עשרה שאלות · נקודות ולוח מצטיינים של כל המדור">
+<meta property="og:image" content="https://www.kol-toda.co.il/kah-asu-games/og/sr-kah-asu-games-336-hanasi-shemazag.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.kol-toda.co.il/kah-asu-games/336-hanasi-shemazag.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="הקול החמישי – יהודה טאוב">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.kol-toda.co.il/kah-asu-games/336-hanasi-shemazag.html">
+<script async src="https://www.kol-toda.co.il/a.js"></script>
+</head>
+<body>
+<div id="gameContainer"></div>
+<div class="kt-sig" style="max-width:820px;margin:18px auto 6px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#fef3c7,#fce7f3);border:2px solid #f9a8d4;color:#3b2a4a;text-align:center;line-height:1.8;font-size:1rem">📚 עוד חומרי לימוד על גדולי ישראל – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/gedolim/" target="_top" style="color:#7c3aed;font-weight:700">גדולי ישראל</a><br>המאגר המלא: <a href="https://www.kol-toda.co.il/" target="_top" style="color:#7c3aed;font-weight:700">www.kol-toda.co.il</a></div>
+
+
+<script>
+/* ============================================================
+   מנוע משחקי למידה — קול תודה | הרב יהודה טאוב
+   אין לערוך את המנוע. התוכן מוזרק דרך GAME בלבד.
+   ============================================================ */
+var GAME = {
+  "title": "הַנָּשִׂיא שֶׁמָּזַג לַחֲכָמִים 🍷",
+  "subtitle": "מִשְׂחָק לִמּוּדִי לְכִתָּה ג׳ • אַרְבָּעָה שִׁעוּרִים • שְׁתֵּים־עֶשְׂרֵה שְׁאֵלוֹת",
+  "grade": "ג",
+  "theme": "wine",
+  "intro": "שָׁלוֹם לְךָ, יֶלֶד יָקָר! 🍷<br>הַיּוֹם נֵשֵׁב בִּסְעוּדַת הַחֲתֻנָּה שֶׁל בֶּן הַנָּשִׂיא. וּמִי מוֹזֵג לָאוֹרְחִים? הַנָּשִׂיא בְּעַצְמוֹ!<br>הַאִם מֻתָּר לְקַבֵּל מִמֶּנּוּ אֶת הַכּוֹס? שְׁלוֹשָׁה חֲכָמִים עוֹנִים, וְכָל תְּשׁוּבָה גְּבוֹהָה מִן הַקּוֹדֶמֶת. ✨",
+  "certificateVerse": "״וְהוּא עֹמֵד עֲלֵיהֶם תַּחַת הָעֵץ״ — אַבְרָהָם אָבִינוּ שִׁמֵּשׁ אֶת אוֹרְחָיו 🍷",
+  "thinkQuestions": [
+    "אֵיזוֹ עֶזְרָה קְטַנָּה אוּכַל לַעֲשׂוֹת הַיּוֹם בַּבַּיִת?",
+    "אֵיךְ אֲנִי מַרְגִּישׁ כְּשֶׁמִּישֶׁהוּ גָּדוֹל מִמֶּנִּי עוֹזֵר לִי?",
+    "עַל אֵיזוֹ מַתָּנָה מֵהַשֵּׁם אֲנִי רוֹצֶה לְהוֹדוֹת הַיּוֹם?"
+  ],
+  "lessons": [
+    {
+      "emoji": "🎉",
+      "title": "שִׁעוּר א׳ — הַנָּשִׂיא קָם מִן הַשֻּׁלְחָן",
+      "content": [
+        "רַבָּן גַּמְלִיאֵל הַנָּשִׂיא עָשָׂה סְעוּדָה לִכְבוֹד חֲתֻנַּת בְּנוֹ.",
+        "סְבִיב הַשֻּׁלְחָן יָשְׁבוּ רַבִּי אֱלִיעֶזֶר, רַבִּי יְהוֹשֻׁעַ וְרַבִּי צָדוֹק.",
+        "לַנָּשִׂיא הָיוּ וַדַּאי אֲנָשִׁים שֶׁיָּכְלוּ לְשָׁרֵת.",
+        "אֲבָל הוּא עַצְמוֹ קָם וְעָמַד עַל רַגְלָיו.",
+        "הוּא לָקַח כּוֹסוֹת, וּמָזַג לַחֲכָמִים לִשְׁתּוֹת.",
+        "כָּךְ כָּתוּב: וְהָיָה רַבָּן גַּמְלִיאֵל עוֹמֵד וּמַשְׁקֶה עֲלֵיהֶם.",
+        "הַחֲכָמִים יָשְׁבוּ וְהִסְתַּכְּלוּ זֶה עַל זֶה.",
+        "הַאִם אֶפְשָׁר לָשֶׁבֶת כְּשֶׁהַנָּשִׂיא עוֹמֵד וּמְשָׁרֵת?"
+      ],
+      "highlight": "הַנָּשִׂיא עָמַד עַל רַגְלָיו, וּמָזַג לָאוֹרְחִים שֶׁלּוֹ.",
+      "inspiration": "בָּאֲרוּחָה הַבָּאָה, קוּם רִאשׁוֹן לְהַגִּישׁ מַשֶּׁהוּ לְמִישֶׁהוּ.",
+      "questions": [
+        {
+          "q": "לִכְבוֹד מָה הָיְתָה הַסְּעוּדָה?",
+          "answers": [
+            "חֲתֻנָּה שֶׁל בֶּן הַנָּשִׂיא",
+            "סִיּוּם שֶׁל מַסֶּכֶת בְּבֵית הַמִּדְרָשׁ",
+            "רֹאשׁ חֹדֶשׁ בִּירוּשָׁלַיִם",
+            "בִּקּוּר שֶׁל מֶלֶךְ מֵאֶרֶץ רְחוֹקָה"
+          ],
+          "correct": 0,
+          "explain": "בֵּית הַמִּשְׁתֶּה הוּא סְעוּדַת הַחֲתֻנָּה שֶׁל בֶּן רַבָּן גַּמְלִיאֵל.",
+          "depth": "אֵיךְ אֶפְשָׁר לַעֲזֹר בְּשִׂמְחָה שֶׁל חָבֵר?"
+        },
+        {
+          "q": "מֶה עָשָׂה רַבָּן גַּמְלִיאֵל בִּסְעוּדָה?",
+          "answers": [
+            "עָמַד עַל רַגְלָיו וּמָזַג לָאוֹרְחִים",
+            "יָשַׁב בְּרֹאשׁ הַשֻּׁלְחָן וְנָתַן פְּקֻדּוֹת",
+            "נָאַם לִפְנֵי הָאוֹרְחִים עַד הַלַּיְלָה",
+            "יָצָא לִלְמֹד לְבַדּוֹ בְּחֶדֶר אַחֵר"
+          ],
+          "correct": 0,
+          "explain": "הוּא לֹא חִכָּה שֶׁיְּשָׁרְתוּ אוֹתוֹ, אֶלָּא שֵׁרֵת בְּעַצְמוֹ.",
+          "depth": "מָתַי שֵׁרַתְתִּי אֲחֵרִים בְּשִׂמְחָה?"
+        },
+        {
+          "q": "מִי יָשְׁבוּ סְבִיב הַשֻּׁלְחָן?",
+          "answers": [
+            "שְׁלוֹשָׁה חֲכָמִים גְּדוֹלִים בַּתּוֹרָה",
+            "עֲשָׂרָה שָׂרִים שֶׁל הַמֶּלֶךְ",
+            "תַּלְמִידִים קְטַנִּים מִן הַכְּפָר",
+            "עֵדִים שֶׁרָאוּ אֶת הַיָּרֵחַ"
+          ],
+          "correct": 0,
+          "explain": "רַבִּי אֱלִיעֶזֶר, רַבִּי יְהוֹשֻׁעַ וְרַבִּי צָדוֹק.",
+          "depth": "לְיַד מִי הָיִיתִי רוֹצֶה לָשֶׁבֶת?"
+        }
+      ]
+    },
+    {
+      "emoji": "✋",
+      "title": "שִׁעוּר ב׳ — לָקַחַת אֶת הַכּוֹס אוֹ לֹא?",
+      "content": [
+        "רַבָּן גַּמְלִיאֵל הוֹשִׁיט כּוֹס לְרַבִּי אֱלִיעֶזֶר.",
+        "רַבִּי אֱלִיעֶזֶר לֹא לָקַח אוֹתָהּ.",
+        "הוּא כִּבֵּד מְאוֹד אֶת הַנָּשִׂיא, וְלֹא רָצָה שֶׁיְּשָׁרֵת אוֹתוֹ.",
+        "הוֹשִׁיט הַנָּשִׂיא אֶת הַכּוֹס לְרַבִּי יְהוֹשֻׁעַ.",
+        "רַבִּי יְהוֹשֻׁעַ קִבֵּל אוֹתָהּ.",
+        "תָּמַהּ רַבִּי אֱלִיעֶזֶר: מָה זֶה, יְהוֹשֻׁעַ?",
+        "אָנוּ יוֹשְׁבִין, וְרַבָּן גַּמְלִיאֵל עוֹמֵד וּמַשְׁקֶה עָלֵינוּ?",
+        "שְׁנֵיהֶם רָצוּ לְכַבֵּד אוֹתוֹ, כָּל אֶחָד בְּדַרְכּוֹ."
+      ],
+      "highlight": "גַּם מִי שֶׁסֵּרֵב וְגַם מִי שֶׁקִּבֵּל רָצוּ לְכַבֵּד אֶת הַנָּשִׂיא.",
+      "inspiration": "כְּשֶׁחָבֵר חוֹשֵׁב אַחֶרֶת מִמְּךָ, שְׁאַל אוֹתוֹ לָמָּה.",
+      "questions": [
+        {
+          "q": "מֶה עָשָׂה רַבִּי אֱלִיעֶזֶר כְּשֶׁהֻגְּשָׁה לוֹ הַכּוֹס?",
+          "answers": [
+            "לֹא לָקַח אוֹתָהּ מִיְּדֵי הַנָּשִׂיא",
+            "שָׁתָה אוֹתָהּ בְּשִׂמְחָה רַבָּה מִיָּד",
+            "הֶעֱבִיר אוֹתָהּ לְרַבִּי צָדוֹק",
+            "הֶחְזִיר לַנָּשִׂיא כּוֹס מְלֵאָה יוֹתֵר"
+          ],
+          "correct": 0,
+          "explain": "הוּא חָשַׁב שֶׁאֵין זֶה כָּבוֹד לַנָּשִׂיא לְשָׁרֵת אוֹתוֹ.",
+          "depth": "מָתַי סֵרַבְתִּי לְעֶזְרָה מִתּוֹךְ כָּבוֹד?"
+        },
+        {
+          "q": "מֶה עָשָׂה רַבִּי יְהוֹשֻׁעַ?",
+          "answers": [
+            "קִבֵּל אֶת הַכּוֹס מִיַּד הַנָּשִׂיא",
+            "קָם מִיָּד מִן הַשֻּׁלְחָן וְהָלַךְ לְבֵיתוֹ",
+            "בִּקֵּשׁ מֵהַנָּשִׂיא לָשֶׁבֶת בִּמְקוֹמוֹ",
+            "אָמַר שֶׁאֵינוֹ צָמֵא עַכְשָׁו"
+          ],
+          "correct": 0,
+          "explain": "רַבִּי יְהוֹשֻׁעַ סָבַר שֶׁמֻּתָּר לָתֵת לַנָּשִׂיא לְשָׁרֵת.",
+          "depth": "אֵיךְ מְקַבְּלִים עֶזְרָה יָפֶה?"
+        },
+        {
+          "q": "מַדּוּעַ תָּמַהּ רַבִּי אֱלִיעֶזֶר עַל רַבִּי יְהוֹשֻׁעַ?",
+          "answers": [
+            "כִּי הַנָּשִׂיא עָמַד בִּזְמַן שֶׁהֵם יָשְׁבוּ",
+            "כִּי רַבִּי יְהוֹשֻׁעַ שָׁתָה לִפְנֵי שֶׁבֵּרַךְ",
+            "כִּי רַבִּי יְהוֹשֻׁעַ לֹא הוֹדָה לַנָּשִׂיא",
+            "כִּי הַכּוֹס הָיְתָה שַׁיֶּכֶת לְמִישֶׁהוּ אַחֵר"
+          ],
+          "correct": 0,
+          "explain": "כָּךְ אָמַר: אָנוּ יוֹשְׁבִין, וְרַבָּן גַּמְלִיאֵל עוֹמֵד וּמַשְׁקֶה עָלֵינוּ?",
+          "depth": "אֵיךְ מְכַבְּדִים אָדָם גָּדוֹל?"
+        }
+      ]
+    },
+    {
+      "emoji": "⛺",
+      "title": "שִׁעוּר ג׳ — מָצִינוּ גָּדוֹל מִמֶּנּוּ שֶׁשִּׁמֵּשׁ",
+      "content": [
+        "רַבִּי יְהוֹשֻׁעַ לֹא כָּעַס, אֶלָּא הֵבִיא רְאָיָה.",
+        "אָמַר: מָצִינוּ גָּדוֹל מִמֶּנּוּ שֶׁשִּׁמֵּשׁ.",
+        "מִיהוּ? אַבְרָהָם אָבִינוּ, גְּדוֹל הַדּוֹר!",
+        "כְּשֶׁבָּאוּ אֵלָיו שְׁלוֹשָׁה אוֹרְחִים, רָץ לְהָבִיא לָהֶם אֹכֶל.",
+        "וְכָתוּב בַּתּוֹרָה: וְהוּא עוֹמֵד עֲלֵיהֶם.",
+        "אַבְרָהָם לֹא יָדַע שֶׁהֵם מַלְאָכִים.",
+        "הֵם נִרְאוּ לוֹ כְּעַרְבִיִּים, הוֹלְכֵי דֶּרֶךְ פְּשׁוּטִים.",
+        "וּבְכָל זֹאת עָמַד וְשֵׁרֵת אוֹתָם."
+      ],
+      "highlight": "אַבְרָהָם אָבִינוּ שֵׁרֵת אֲנָשִׁים שֶׁנִּרְאוּ לוֹ פְּשׁוּטִים.",
+      "inspiration": "עֲזֹר הַיּוֹם לְמִישֶׁהוּ שֶׁלֹּא חָשַׁבְתָּ לַעֲזֹר לוֹ.",
+      "questions": [
+        {
+          "q": "מִמִּי הֵבִיא רַבִּי יְהוֹשֻׁעַ רְאָיָה?",
+          "answers": [
+            "מֵאַבְרָהָם אָבִינוּ",
+            "מִמֹּשֶׁה רַבֵּנוּ",
+            "מִדָּוִד מֶלֶךְ יִשְׂרָאֵל",
+            "מֵאַהֲרֹן הַכֹּהֵן הַגָּדוֹל"
+          ],
+          "correct": 0,
+          "explain": "הוּא אָמַר: אַבְרָהָם גָּדוֹל מִמֶּנּוּ, וְשִׁמֵּשׁ.",
+          "depth": "אֵיזֶה סִפּוּר בַּתּוֹרָה מְלַמֵּד אוֹתִי לַעֲזֹר?"
+        },
+        {
+          "q": "מִי חָשַׁב אַבְרָהָם שֶׁהָאוֹרְחִים שֶׁלּוֹ?",
+          "answers": [
+            "הוֹלְכֵי דֶּרֶךְ פְּשׁוּטִים",
+            "מַלְאָכִים שֶׁיָּרְדוּ מִן הַשָּׁמַיִם",
+            "מְלָכִים שֶׁבָּאוּ לִכְרוֹת בְּרִית",
+            "קְרוֹבֵי מִשְׁפָּחָה מֵחָרָן"
+          ],
+          "correct": 0,
+          "explain": "הַגְּמָרָא אוֹמֶרֶת: לֹא נִדְמוּ לוֹ אֶלָּא לְעַרְבִיִּים.",
+          "depth": "הַאִם אֲנִי מְכַבֵּד גַּם מִי שֶׁאֵינִי מַכִּיר?"
+        },
+        {
+          "q": "מָה רָצָה רַבִּי יְהוֹשֻׁעַ לְהוֹכִיחַ?",
+          "answers": [
+            "שֶׁגַּם אָדָם גָּדוֹל יָכוֹל לְשָׁרֵת",
+            "שֶׁרַק מַלְאָכִים צְרִיכִים שֶׁיְּשָׁרְתוּ אוֹתָם",
+            "שֶׁהַנָּשִׂיא אֵינוֹ חָשׁוּב כָּל כָּךְ",
+            "שֶׁאָסוּר לְסָרֵב לְשׁוּם מַתָּנָה"
+          ],
+          "correct": 0,
+          "explain": "אִם אַבְרָהָם שֵׁרֵת, גַּם רַבָּן גַּמְלִיאֵל יָכוֹל לְשָׁרֵת.",
+          "depth": "אֵיךְ אֶפְשָׁר לִהְיוֹת גָּדוֹל וְגַם עוֹזֵר?"
+        }
+      ]
+    },
+    {
+      "emoji": "🌧️",
+      "title": "שִׁעוּר ד׳ — מִי עוֹרֵךְ שֻׁלְחָן לְכָל הָעוֹלָם?",
+      "content": [
+        "אָז דִּבֵּר רַבִּי צָדוֹק, וְהֶעֱלָה אוֹתָם עוֹד לְמַעְלָה.",
+        "עַד מָתַי תַּעַסְקוּ בִּכְבוֹד הַבְּרִיּוֹת?",
+        "הַבִּיטוּ בְּמָה שֶׁעוֹשֶׂה הַקָּדוֹשׁ בָּרוּךְ הוּא!",
+        "הוּא מֵשִׁיב רוּחוֹת וּמוֹרִיד גֶּשֶׁם.",
+        "הוּא מַצְמִיחַ אֶת הָאֲדָמָה.",
+        "וְהוּא עוֹרֵךְ שֻׁלְחָן לִפְנֵי כָּל אֶחָד וְאֶחָד.",
+        "אִם הַשֵּׁם מְפַרְנֵס אֶת כֻּלָּם, גַּם הַנָּשִׂיא יָכוֹל לִמְזֹג.",
+        "מִי שֶׁעוֹזֵר לַאֲחֵרִים, הוֹלֵךְ בִּדְרָכָיו שֶׁל הַשֵּׁם."
+      ],
+      "highlight": "הַשֵּׁם עוֹרֵךְ שֻׁלְחָן לִפְנֵי כָּל אֶחָד וְאֶחָד. מִי שֶׁנּוֹתֵן, הוֹלֵךְ בִּדְרָכָיו.",
+      "inspiration": "לִפְנֵי שֶׁתֹּאכַל הַיּוֹם, חֲשֹׁב מִי הוֹרִיד גֶּשֶׁם וְהִצְמִיחַ אֶת הַלֶּחֶם.",
+      "questions": [
+        {
+          "q": "מִמִּי הֵבִיא רַבִּי צָדוֹק רְאָיָה?",
+          "answers": [
+            "מֵהַקָּדוֹשׁ בָּרוּךְ הוּא בְּעַצְמוֹ",
+            "מִן הַמַּלְאָכִים שֶׁבָּאוּ אֶל אַבְרָהָם",
+            "מִן הַכֹּהֲנִים שֶׁשֵּׁרְתוּ בַּמִּקְדָּשׁ",
+            "מִן הַמֶּלֶךְ שֶׁיָּשַׁב בָּאַרְמוֹן"
+          ],
+          "correct": 0,
+          "explain": "רַבִּי צָדוֹק לִמֵּד: הַשֵּׁם עַצְמוֹ מֵכִין אֹכֶל לְכָל הָעוֹלָם.",
+          "depth": "אֵיפֹה אֲנִי רוֹאֶה אֶת הַחֶסֶד שֶׁל הַשֵּׁם?"
+        },
+        {
+          "q": "מָה עוֹשֶׂה הַשֵּׁם לִפְנֵי כָּל אֶחָד וְאֶחָד?",
+          "answers": [
+            "עוֹרֵךְ לוֹ שֻׁלְחָן",
+            "שׁוֹלֵחַ לוֹ מִכְתָּב",
+            "בּוֹנֶה לוֹ אַרְמוֹן שֶׁל אֶבֶן",
+            "נוֹתֵן לוֹ כֶּתֶר"
+          ],
+          "correct": 0,
+          "explain": "הוּא מוֹרִיד גֶּשֶׁם, מַצְמִיחַ אֲדָמָה, וְכָךְ יֵשׁ אֹכֶל לְכֻלָּם.",
+          "depth": "עַל אֵיזֶה מַאֲכָל אֲנִי רוֹצֶה לְהוֹדוֹת?"
+        },
+        {
+          "q": "מָה לוֹמְדִים מִן הַסִּפּוּר כֻּלּוֹ?",
+          "answers": [
+            "לַעֲזֹר לַאֲחֵרִים זֶה כָּבוֹד, וְלֹא בּוּשָׁה",
+            "אָדָם חָשׁוּב צָרִיךְ שֶׁתָּמִיד יְשָׁרְתוּ אוֹתוֹ",
+            "עוֹזְרִים רַק לְמִי שֶׁיָּכוֹל לְהַחְזִיר טוֹבָה",
+            "מִי שֶׁעוֹזֵר לַאֲחֵרִים מְאַבֵּד אֶת כְּבוֹדוֹ"
+          ],
+          "correct": 0,
+          "explain": "הַנָּשִׂיא, אַבְרָהָם אָבִינוּ, וּלְמַעְלָה מִכֻּלָּם הַשֵּׁם — כֻּלָּם נוֹתְנִים.",
+          "depth": "אֵיזֶה תַּפְקִיד בַּבַּיִת אֶקַּח עַל עַצְמִי?"
+        }
+      ]
+    }
+  ],
+  "themes": {
+    "wine": {
+      "--c1": "#7a1f3d",
+      "--c2": "#a83256",
+      "--c3": "#e39ab0",
+      "--accent": "#fde68a",
+      "--accent2": "#fbbf24",
+      "--box": "#fff1f4",
+      "--boxBorder": "#f3c6d2",
+      "--txt": "#421926"
+    }
+  }
+};
+
+var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-wgLUmHzqneFw1r4S_pdkcc398yoLMlJfu3CJUvbcZTMI8QZMkGB_42Evl7L0BJxF/exec';
+var RAFFLE_URL = 'https://forms.gle/A66uubei4XSX6SG2A';
+var CONTACT = 'הָרַב יְהוּדָה טָאוּב מִקִּרְיַת אָתָא, 📞 0527139520';
+
+var userName = 'תַּלְמִיד יָקָר';
+var lessonIndex = 0, qIndex = 0, lessonScore = 0, totalScore = 0;
+var currentOptions = [], answered = false;
+var audioContext = null;
+
+var root = document.getElementById('gameContainer');
+
+/* ---------- כלי עזר ---------- */
+function escapeHtml(str){
+  var d = document.createElement('div');
+  d.textContent = str == null ? '' : String(str);
+  return d.innerHTML;
+}
+function shuffleArray(a){
+  var arr = a.slice();
+  for (var i = arr.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function totalQuestions(){
+  var n = 0;
+  for (var i = 0; i < GAME.lessons.length; i++) n += GAME.lessons[i].questions.length;
+  return n;
+}
+function questionsDone(){
+  var n = 0;
+  for (var i = 0; i < lessonIndex; i++) n += GAME.lessons[i].questions.length;
+  return n + qIndex;
+}
+function progressHtml(){
+  var pct = Math.round((questionsDone() / totalQuestions()) * 100);
+  return '<div class="progress-wrap"><div class="progress-bar" style="width:' + pct + '%"></div></div>';
+}
+function applyTheme(){
+  var t = (GAME.themes || {})[GAME.theme];
+  if (!t) return;
+  for (var k in t){ if (Object.prototype.hasOwnProperty.call(t, k)) document.documentElement.style.setProperty(k, t[k]); }
+}
+
+/* ---------- שמע ---------- */
+function ensureAudio(){
+  if (audioContext === null){
+    try { audioContext = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch (e) { audioContext = false; }
+  }
+  return audioContext;
+}
+function playTones(freqs, dur){
+  var ctx = ensureAudio();
+  if (!ctx) return;
+  freqs.forEach(function(f, i){
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = f; o.type = 'sine';
+    var start = ctx.currentTime + i * dur;
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(0.22, start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.start(start); o.stop(start + dur);
+  });
+}
+function soundCorrect(){ playTones([523.25, 659.25, 783.99], 0.16); }
+function soundWrong(){ playTones([392.00, 329.63], 0.20); }
+function soundWin(){ playTones([523.25, 659.25, 783.99, 1046.50, 783.99, 659.25], 0.19); }
+
+/* ---------- מסך פתיחה ---------- */
+function screenWelcome(){
+  root.innerHTML =
+    '<h1>' + GAME.title + '</h1>' +
+    '<p class="subtitle">' + (GAME.subtitle || '') + '</p>' +
+    '<div class="card">' + GAME.intro + '</div>' +
+    '<div class="card name-input-box center">' +
+      '<p style="margin-bottom:12px">אֵיךְ קוֹרְאִים לְךָ? 😊</p>' +
+      '<input id="nameInput" type="text" maxlength="24" placeholder="הַקְלֵד אֶת שִׁמְךָ כָּאן" value="' + (window.KT ? escapeHtml(KT.name()) : '') + '">' +
+      '<br><button class="btn" id="startBtn">בּוֹא נַתְחִיל! 🚀</button>' +
+    '</div>';
+  var input = document.getElementById('nameInput');
+  document.getElementById('startBtn').addEventListener('click', startGame);
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') startGame(); });
+  input.focus();
+}
+function startGame(){
+  var v = (document.getElementById('nameInput').value || '').trim() || (window.KT ? KT.name() : '');
+  userName = v ? escapeHtml(v) : 'תַּלְמִיד יָקָר';
+  ensureAudio();
+  lessonIndex = 0; qIndex = 0; lessonScore = 0; totalScore = 0;
+  screenLesson();
+}
+
+/* ---------- מסך שיעור ---------- */
+function screenLesson(){
+  var L = GAME.lessons[lessonIndex];
+  var body = '';
+  for (var i = 0; i < L.content.length; i++) body += '<p style="margin-bottom:12px">' + L.content[i] + '</p>';
+  root.innerHTML =
+    progressHtml() +
+    '<h2>' + (L.emoji || '📖') + ' ' + L.title + '</h2>' +
+    '<div class="card">' + body +
+      '<div class="highlight">💡 ' + L.highlight + '</div>' +
+      '<div class="inspiration">💖 ' + L.inspiration + '</div>' +
+    '</div>' +
+    '<div class="center"><button class="btn gold" id="toQ">מוּכָן לַשְּׁאֵלוֹת, ' + userName + '? ✨</button></div>';
+  document.getElementById('toQ').addEventListener('click', function(){ qIndex = 0; lessonScore = 0; screenQuestion(); });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- מסך שאלה ---------- */
+function screenQuestion(){
+  var L = GAME.lessons[lessonIndex];
+  var Q = L.questions[qIndex];
+  answered = false;
+  currentOptions = shuffleArray(Q.answers.map(function(text, i){
+    return { text: text, isCorrect: i === Q.correct };
+  }));
+  var html =
+    progressHtml() +
+    '<div class="q-num">שִׁעוּר ' + (lessonIndex + 1) + ' • שְׁאֵלָה ' + (qIndex + 1) + ' מִתּוֹךְ ' + L.questions.length + '</div>' +
+    '<h2>❓ ' + Q.q + '</h2><div id="answers">';
+  for (var i = 0; i < currentOptions.length; i++){
+    html += '<button class="answer-btn" data-i="' + i + '">' + currentOptions[i].text + '</button>';
+  }
+  html += '</div><div id="fb"></div>';
+  root.innerHTML = html;
+  var btns = root.querySelectorAll('.answer-btn');
+  for (var k = 0; k < btns.length; k++){
+    btns[k].addEventListener('click', function(e){ chooseAnswer(parseInt(e.currentTarget.getAttribute('data-i'), 10)); });
+  }
+  window.scrollTo(0, 0);
+}
+
+var PRAISE = ['מְצֻיָּן', 'כָּל הַכָּבוֹד', 'פְּצָצָה', 'מַדְהִים', 'יָפֶה מְאֹד'];
+var LOVE = [
+  'הַשֵּׁם שָׂמֵחַ כְּשֶׁרוֹאִים אֶת אַהֲבָתוֹ בְּלִבְּךָ',
+  'כָּל לִמּוּד שֶׁלְּךָ הוּא נְשִׁיקָה קְטַנָּה לְהַשֵּׁם',
+  'הַשֵּׁם מִסְתַּכֵּל עָלֶיךָ עַכְשָׁו בְּאַהֲבָה גְּדוֹלָה'
+];
+
+function chooseAnswer(i){
+  if (answered) return;
+  answered = true;
+  var Q = GAME.lessons[lessonIndex].questions[qIndex];
+  var isRight = currentOptions[i].isCorrect;
+  var btns = root.querySelectorAll('.answer-btn');
+  for (var k = 0; k < btns.length; k++){
+    btns[k].disabled = true;
+    if (currentOptions[k].isCorrect) btns[k].classList.add('correct');
+    else if (k === i) btns[k].classList.add('wrong');
+  }
+  if (isRight){ lessonScore++; totalScore++; window.KT ? KT.ok(1, lessonIndex + "-" + qIndex) : soundCorrect(); } else { window.KT ? KT.bad() : soundWrong(); }
+
+  var fb = document.getElementById('fb');
+  if (isRight){
+    fb.innerHTML =
+      '<div class="feedback ok">' +
+        '<p><strong>' + PRAISE[Math.floor(Math.random() * PRAISE.length)] + ', ' + userName + '! ⭐</strong></p>' +
+        '<p>' + Q.explain + '</p>' +
+        '<p style="margin-top:8px">' + LOVE[Math.floor(Math.random() * LOVE.length)] + ', ' + userName + ' 💖</p>' +
+        '<div class="inspiration">🤔 ' + Q.depth + '</div>' +
+        '<div class="center"><button class="btn" id="next">הַמְשֵׁךְ ➡️</button></div>' +
+      '</div>';
+  } else {
+    fb.innerHTML =
+      '<div class="feedback bad">' +
+        '<p><strong>לֹא בְּדִיּוּק, ' + userName + '... 🤔</strong></p>' +
+        '<p>' + Q.explain + '</p>' +
+        '<p style="margin-top:8px">גַּם כְּשֶׁטּוֹעִים — לוֹמְדִים! הַשֵּׁם אוֹהֵב אוֹתְךָ, ' + userName + '! 💡</p>' +
+        '<div class="inspiration">🤔 ' + Q.depth + '</div>' +
+        '<div class="center"><button class="btn" id="next">הַמְשֵׁךְ ➡️</button></div>' +
+      '</div>';
+  }
+  document.getElementById('next').addEventListener('click', nextStep);
+  document.getElementById('next').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function nextStep(){
+  var L = GAME.lessons[lessonIndex];
+  qIndex++;
+  if (qIndex < L.questions.length) screenQuestion();
+  else screenLessonSummary();
+}
+
+/* ---------- סיכום שיעור ושער מעבר ---------- */
+function screenLessonSummary(){
+  var L = GAME.lessons[lessonIndex];
+  var n = L.questions.length;
+  var pct = lessonScore / n;
+  var passed = pct >= 0.66;
+  var msg, emoji;
+  if (lessonScore === n){ msg = 'מַדְהִים, ' + userName + '! אַתָּה חַי בְּאַהֲבַת ה׳!'; emoji = '🏆🎉'; soundWin(); }
+  else if (passed){ msg = 'כִּמְעַט מֻשְׁלָם, ' + userName + '! מַמָּשׁ כְּמוֹ בְּאַהֲבָה — מַמְשִׁיךְ לִצְמֹחַ'; emoji = '💪🌱'; soundCorrect(); }
+  else { msg = 'בּוֹא נְנַסֶּה שׁוּב, ' + userName + ', בְּאַהֲבָה וּבְסַבְלָנוּת'; emoji = '💖'; }
+
+  var html = progressHtml() +
+    '<h2>' + emoji + ' סִכּוּם שִׁעוּר ' + (lessonIndex + 1) + '</h2>' +
+    '<div class="card center"><p style="font-size:1.3em;font-weight:800">' + lessonScore + ' מִתּוֹךְ ' + n + '</p><p>' + msg + '</p></div>';
+
+  if (passed){
+    if (lessonIndex < GAME.lessons.length - 1){
+      html += '<div class="center"><button class="btn gold" id="go">' +
+        'רוֹצֶה לְהַמְשִׁיךְ וּלְגַלּוֹת עוֹד דֶּרֶךְ לֶאֱהֹב אֶת הַשֵּׁם? ➡️</button></div>';
+    } else {
+      html += '<div class="center"><button class="btn gold" id="go">לַתְּעוּדָה שֶׁלְּךָ! 🏅</button></div>';
+    }
+  } else {
+    html += '<div class="center"><button class="btn" id="go">לַחֲזֹר עַל הַשִּׁעוּר וּלְנַסּוֹת שׁוּב 🔁</button></div>';
+  }
+  root.innerHTML = html;
+  document.getElementById('go').addEventListener('click', function(){
+    if (!passed){ totalScore -= lessonScore; screenLesson(); return; }
+    if (lessonIndex < GAME.lessons.length - 1){ lessonIndex++; screenLesson(); }
+    else screenCertificate();
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- תעודה ---------- */
+function screenCertificate(){
+  var tq = totalQuestions();
+  var pct = Math.round((totalScore / tq) * 100);
+  var thinks = '';
+  for (var i = 0; i < GAME.thinkQuestions.length; i++){
+    thinks += '<div class="think-q">' + (i + 1) + '. ' + GAME.thinkQuestions[i] + '</div>';
+  }
+  root.innerHTML =
+    '<div class="certificate">' +
+      '<div style="font-size:2.4em">🏅</div>' +
+      '<h2 style="text-align:center">תְּעוּדַת הִצְטַיְּנוּת</h2>' +
+      '<p>מוּעֶנֶת בְּאַהֲבָה לְ:</p>' +
+      '<div class="cert-name">' + userName + '</div>' +
+      '<p>' + GAME.title + '</p>' +
+      '<div class="cert-score">' + totalScore + '/' + tq + ' — ' + pct + '%</div>' +
+      '<div class="highlight" style="text-align:center">' + GAME.certificateVerse + '</div>' +
+    '</div>' +
+    '<div class="card"><h2>🤔 שְׁאֵלוֹת לַמַּחְשָׁבָה</h2>' + thinks + '</div>' +
+    '<div class="link-box">🎁 הִשְׁתַּתֵּף בַּהַגְרָלָה!<br>' +
+      '<a href="' + RAFFLE_URL + '" target="_blank" rel="noopener">לְמִלּוּי הַטֹּפֶס לְחַץ כָּאן</a></div>' +
+    '<div class="center"><button class="btn" id="again">לְשַׂחֵק שׁוּב 🔄</button></div>' +
+    '<p class="contact">' + CONTACT + '</p>';
+  document.getElementById('again').addEventListener('click', screenWelcome);
+  window.KT ? KT.end() : soundWin();
+  sendScoreToTeacher(totalScore, tq, pct);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- שליחה למורה + fallback ---------- */
+function sendScoreToTeacher(score, tq, pct){
+  var now = new Date();
+  var data = {
+    name: userName,
+    score: score + '/' + tq,
+    percentage: pct + '%',
+    gameName: GAME.title || document.title || 'משחק למידה',
+    date: now.toLocaleDateString('he-IL'),
+    time: now.toLocaleTimeString('he-IL')
+  };
+  showScoreOnScreen(data);
+  try {
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(data)
+    })['catch'](function(){ /* ה־fallback כבר מוצג על המסך */ });
+  } catch (e) { /* ה־fallback כבר מוצג על המסך */ }
+}
+function showScoreOnScreen(data){
+  var note = document.createElement('p');
+  note.style.cssText = 'font-size:0.9em;color:#666;margin-top:10px;text-align:center;line-height:1.8';
+  note.textContent = 'הציון שלך: ' + data.score + ' (' + data.percentage + ') — אם המורה לא רואה זאת בגיליון, אפשר לצלם מסך.';
+  root.appendChild(note);
+}
+
+/* ---------- הפעלה ---------- */
+applyTheme();
+screenWelcome();
+
+window.KT&&KT.init({ id: "kah-336-hanasi-shemazag", title: String(GAME.title || document.title).replace(/<[^>]+>/g, ""), again: function(){ screenWelcome(); } });
+</script>
+</body>
+</html>
